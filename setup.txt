@@ -1,0 +1,38 @@
+The project is **already running** on your local machine. You can view and interact with the live dashboard by opening **[http://127.0.0.1:8501](http://127.0.0.1:8501)** in your web browser.
+
+Here is a guide on how to run and use this project:
+
+### 🚀 Running the Project from Scratch
+
+If you close the application or want to run it on another machine, execute these commands from the root directory:
+
+1. **Install Dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Compile the Data & Model Pipeline:** (Only needs to be run once to generate data, train models, and compile the FAISS index)
+   ```bash
+   python ml/generate_data.py        # Generates synthetic IoT telemetry
+   python ml/train_prediction.py     # Trains Random Forest prediction model
+   python ml/train_anomaly.py        # Trains Isolation Forest anomaly detector
+   python rag/build_documents.py     # Generates knowledge-base PDF documents
+   python rag/vectordb.py            # Builds TF-IDF embeddings & FAISS index
+   ```
+3. **Launch the Dashboard:**
+   ```bash
+   streamlit run dashboard/app.py
+   ```
+
+---
+
+### 💡 How to Use the Dashboard Features
+
+* **🏠 Home Page:** Check general building telemetry averages and view the line chart displaying the last 14 days of energy usage.
+* **📊 Energy Consumption:** Use the range slider at the top to filter data (e.g., last 30 days) to view average daily/hourly load profiles.
+* **🔮 Predictions:** Observe the Random Forest regression metrics (RMSE, MAE, $R^2$). Scroll to the bottom to input custom weather/occupancy parameters into the form and click **"Predict Energy Consumption"** to calculate predicted loads.
+* **🚨 Anomaly Detection:** Check the scatter plot displaying flagged anomaly events. Under **"Explain a Reading"**, select a flagged timestamp from the dropdown to view rule-based root cause analysis.
+* **💬 Ask AI (RAG):** Ask questions about building operations in natural language. Try searching:
+  * *"Why was electricity consumption high yesterday?"*
+  * *"What is the recommended AC temperature setpoint?"*
+  * *"What is the HVAC maintenance schedule?"*
+* **📄 Reports:** Click **"Generate PDF Report"** on the reports page to assemble a summary document containing consumption history, model metrics, and active advisor suggestions, then click **"Download Report PDF"** to save it.

@@ -1,0 +1,18 @@
+{
+  "metrics": {
+    "rmse_kwh": 5.3651,
+    "mae_kwh": 2.1594,
+    "r2_score": 0.9413,
+    "n_train": 1728,
+    "n_test": 432
+  },
+  "feature_importance": {
+    "temperature_c": 0.0123,
+    "humidity_pct": 0.005,
+    "occupancy_count": 0.9068,
+    "hour": 0.0028,
+    "day_of_week": 0.0015,
+    "is_weekend": 0.0,
+    "hvac_runtime_pct": 0.0716
+  }
+}
